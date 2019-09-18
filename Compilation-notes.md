@@ -17,19 +17,20 @@ The instructions below use Microsofts vcpkg system to install these dependencies
 Instructions on setting up vcpkg on your local computer are found [here](https://github.com/microsoft/vcpkg).
 
 Packages you will need to install are:
-boost-filesystem
-boost-system
-boost-program-options
-boost-mpi
-boost-serialization
-boost-timer
-boost-chrono
-boost-date-time
-gdal
-mpi
-opencv
+* boost-filesystem
+* boost-system
+* boost-program-options
+* boost-mpi
+* boost-serialization
+* boost-timer
+* boost-chrono
+* boost-date-time
+* gdal
+* mpi
+* opencv
 
-You can install these by 
+You can install these by:
+
 `PS> .\vcpkg install boost-filesystem boost-system boost-program-options boost-mpi boost-serialization boost-timer boost-chrono boost-date-time gdal mpi opencv `
 
 `Linux:~/$ ./vcpkg install boost-filesystem boost-system boost-program-options boost-mpi boost-serialization boost-timer boost-chrono boost-date-time gdal mpi opencv `
