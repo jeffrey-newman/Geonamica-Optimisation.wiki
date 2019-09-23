@@ -56,5 +56,5 @@ Next, pull the source code for each into their respective folders. You will need
 * https://github.com/jeffrey-newman/raster_tools.git
 * https://github.com/jeffrey-newman/parallel-nsgaII-backend.git
 * https://github.com/jeffrey-newman/Geonamica-Optimisation.git
-
+Note, cloning can be done at the command line using git clone <repository-url> in the directory to be clones into. See [https://www.git-scm.com/docs/git-clone](https://www.git-scm.com/docs/git-clone)
 
