@@ -53,7 +53,7 @@ Geonamica-Optimisation-Dev
 Next, pull the source code for each into their respective folders. You will need a Git client, such as [Atlassian's Sourcetree](https://www.sourcetreeapp.com) or [Cycligent's Git Horizon](https://www.cycligent.com/git-tool). Then, clone the following repositories into the folders you have just created:
 * https://github.com/jeffrey-newman/raster.git
 * https://github.com/jeffrey-newman/iterator.git
-* https://github.com/jeffrey-newman/raster_tools
+* https://github.com/jeffrey-newman/raster_tools.git
 * https://github.com/jeffrey-newman/parallel-nsgaII-backend.git
 * https://github.com/jeffrey-newman/Geonamica-Optimisation.git
 
