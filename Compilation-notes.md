@@ -2,6 +2,7 @@ Compilation of this optimiser first involves ensuring a number of dependencies a
 
 # Dependencies
 Geonamica-Optimisation depends on: 
+* A C++ compiler (perhaps goes without saying, but the instructions below will fail if you do not have one)
 * Qt5 for the graphical user interface, 
 * [parallel-nsgaII-backend](https://github.com/jeffrey-newman/parallel-nsgaII-backend) for the optimisation routine, 
 * GDAL for GIS datatypes and routines, and Alex Hagen-Zankers raster libraries which provide a convenient wrapper around the gdal datatypes, and finally,
@@ -11,8 +12,14 @@ Parallel-NSGAII-backend, itself, depends on having an mpi installed
 
 Also, Pugixml is used for manipulating and navigating through xml, although this is included in the source tree and compiled into the program.
 
+# Obtaining a C++ compiler.
+The instructions below have been tested under the following compilers
+* Visual Studio 2019 Community on Windows. Make sure to install the Desktop Environment with C++ workload and the ATL/MFC components (google for visual studio)
+* XCode on Mac (clang). Can be installed from the App store.
+* The GNU compiler chain on Linux (newer than v6) (e.g. use your system package manager) 
+
 # Approach to installing dependencies
-The instructions below use Microsofts vcpkg system to install these dependencies on your local machine. Vcpkg is a convenient, cross platform software that manages C and C++ libraries on Windows, Linux and MacOS. Therefore, we use the one set of instructions for each platform, and save time/effort.
+The instructions below use Microsofts vcpkg system to install these dependencies on your local machine. Vcpkg is a convenient, cross-platform software that manages C and C++ libraries on Windows, Linux and MacOS. Therefore, we use the one set of instructions for each platform and save time/effort.
 
 Instructions on setting up vcpkg on your local computer are found [here](https://github.com/microsoft/vcpkg).
 
@@ -60,3 +67,5 @@ Next, pull the source code for each into their respective folders. You will need
 * https://github.com/jeffrey-newman/Geonamica-Optimisation.git
 Note, cloning can be done at the command line using git clone <repository-url> in the directory to be clones into. See [https://www.git-scm.com/docs/git-clone](https://www.git-scm.com/docs/git-clone)
 
+# Setting up and compiling
+On windows, we include instructions for Visual Studio community
