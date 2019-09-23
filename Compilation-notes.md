@@ -45,7 +45,9 @@ You can install these by:
 
 Note[1]::Windows:  I had to install the ATL/MFC components for visual studio to get this to work. Instructions are found here: [https://stackoverflow.com/questions/43074045/mfc-development-in-vs2017](https://stackoverflow.com/questions/43074045/mfc-development-in-vs2017)
 
-Note[2]::Mac: Because my Mac is running High Sierra and I cannot upgrade to Mojave, I needed to install gcc from homebrews (vcpkg requires filesystem support in c++17? not available from the apple supplied compiler). See [https://brew.sh](https://brew.sh)
+Note[2]::Mac: Because my Mac is running High Sierra and I cannot upgrade to Mojave, I needed to install gcc from homebrew  (vcpkg requires filesystem support in c++17? not available from the apple supplied compiler but available in gcc from version 6). See [https://brew.sh](https://brew.sh) `brew install gcc@8 `
+
+Note[3]::Mac: vcpkg also required python 3 to be installed. ` brew install python `
 
 # Installing dependencies not in vcpkg
 Of course, while mainstream dependencies are in vcpkg, dependencies that are more 'obscure', such as Alex Hagen-Zanker's raster library, and my nsgaii-backend are not. The source code for these need to be downloaded onto your computer. The instructions below use Git for this. But first, you need to prepare your directory structure, something along the following lines:
