@@ -1,4 +1,4 @@
-Compilation involves ensuring a number of dependencies are available on your system, and uses CMake to manage the compilation process.
+Compilation of this optimiser first involves ensuring a number of dependencies are available on your system. Then, CMake is used to manage the compilation process.
 
 # Dependencies
 Geonamica-Optimisation depends on: 
@@ -28,9 +28,31 @@ Packages you will need to install are:
 * gdal
 * mpi
 * opencv
+* qt5
 
 You can install these by:
 
-`PS> .\vcpkg install boost-filesystem boost-system boost-program-options boost-mpi boost-serialization boost-timer boost-chrono boost-date-time gdal mpi opencv `
+`PS> .\vcpkg install boost-filesystem boost-system boost-program-options boost-mpi boost-serialization boost-timer boost-chrono boost-date-time gdal mpi opencv qt5 `
 
-`Linux:~/$ ./vcpkg install boost-filesystem boost-system boost-program-options boost-mpi boost-serialization boost-timer boost-chrono boost-date-time gdal mpi opencv `
+`Linux:~/$ ./vcpkg install boost-filesystem boost-system boost-program-options boost-mpi boost-serialization boost-timer boost-chrono boost-date-time gdal mpi opencv qt5 `
+
+# Installing dependencies not in vcpkg
+Of course, while mainstream dependencies are in vcpkg, dependencies that are more 'obscure', such as Alex Hagen-Zanker's raster library, and my nsgaii-backend are not. The source code for these need to be downloaded onto your computer. The instructions below use Git for this. But first, you need to prepare your directory structure, something along the following lines:
+
+Geonamica-Optimisation-Dev
+   + AHHZ-raster
+   + AHHZ-iterator
+   + AHHZ-raster_tools
+   + parallel-nsgaii-backend
+   + geonamica-optimisation
+
+(i.e. have a top-level folder which contains a folder for each of the dependencies)
+
+Next, pull the source code for each into their respective folders. You will need a Git client, such as [Atlassian's Sourcetree](https://www.sourcetreeapp.com) or [Cycligent's Git Horizon](https://www.cycligent.com/git-tool). Then, clone the following repositories into the folders you have just created:
+* https://github.com/jeffrey-newman/raster.git
+* https://github.com/jeffrey-newman/iterator.git
+* https://github.com/jeffrey-newman/raster_tools
+* https://github.com/jeffrey-newman/parallel-nsgaII-backend.git
+* https://github.com/jeffrey-newman/Geonamica-Optimisation.git
+
+
