@@ -36,6 +36,8 @@ You can install these by:
 
 `Linux:~/$ ./vcpkg install boost-filesystem boost-system boost-program-options boost-mpi boost-serialization boost-timer boost-chrono boost-date-time gdal mpi opencv qt5 `
 
+Note that I had to install the ATL/MFC components for visual studio to get this to work. Instructions are found here: [https://stackoverflow.com/questions/43074045/mfc-development-in-vs2017](https://stackoverflow.com/questions/43074045/mfc-development-in-vs2017)
+
 # Installing dependencies not in vcpkg
 Of course, while mainstream dependencies are in vcpkg, dependencies that are more 'obscure', such as Alex Hagen-Zanker's raster library, and my nsgaii-backend are not. The source code for these need to be downloaded onto your computer. The instructions below use Git for this. But first, you need to prepare your directory structure, something along the following lines:
 
