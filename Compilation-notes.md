@@ -50,7 +50,7 @@ Note[2]::Mac: Because my Mac is running High Sierra and I cannot upgrade to Moja
 # Installing dependencies not in vcpkg
 Of course, while mainstream dependencies are in vcpkg, dependencies that are more 'obscure', such as Alex Hagen-Zanker's raster library, and my nsgaii-backend are not. The source code for these need to be downloaded onto your computer. The instructions below use Git for this. But first, you need to prepare your directory structure, something along the following lines:
 
-Geonamica-Optimisation-Dev
++ Geonamica-Optimisation-Dev
    + AHHZ-raster
    + AHHZ-iterator
    + AHHZ-raster_tools
