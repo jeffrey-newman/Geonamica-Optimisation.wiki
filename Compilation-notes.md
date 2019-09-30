@@ -14,9 +14,9 @@ Also, Pugixml is used for manipulating and navigating through xml, although this
 
 # Obtaining a C++ compiler.
 The instructions below have been tested under the following compilers
-* Visual Studio 2019 Community on Windows. Make sure to install the Desktop Environment with C++ workload and the ATL/MFC components (google for visual studio)
+* Visual Studio 2019 Community on Windows. Make sure to install the Desktop Environment with C++ workload and the ATL/MFC components. VS can be downloaded from the internet (google for Visual Studio)
 * XCode on Mac (clang). Can be installed from the App store.
-* The GNU compiler chain on Linux (newer than v6) (e.g. use your system package manager) 
+* The GNU compiler chain on Linux (newer than v6) (e.g. use your system package manager). You might like to also install Eclipse CDT if you would like an IDE for modifying the code.
 
 # Approach to installing dependencies
 The instructions below use Microsofts vcpkg system to install these dependencies on your local machine. Vcpkg is a convenient, cross-platform software that manages C and C++ libraries on Windows, Linux and MacOS. Therefore, we use the one set of instructions for each platform and save time/effort.
