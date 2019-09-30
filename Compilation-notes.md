@@ -69,7 +69,8 @@ Next, pull the source code for each into their respective folders. You will need
 * https://github.com/jeffrey-newman/raster_tools.git
 * https://github.com/jeffrey-newman/parallel-nsgaII-backend.git
 * https://github.com/jeffrey-newman/Geonamica-Optimisation.git
-Note, cloning can be done at the command line using git clone <repository-url> in the directory to be clones into. See [https://www.git-scm.com/docs/git-clone](https://www.git-scm.com/docs/git-clone)
+
+Note, cloning can be done at the command line using git clone <repository-url> in the directory to be clones into. See [https://www.git-scm.com/docs/git-clone](https://www.git-scm.com/docs/git-clone). For a tutorial on git, including git clone, see [https://www.atlassian.com/git/tutorials/setting-up-a-repository/git-clone](https://www.atlassian.com/git/tutorials/setting-up-a-repository/git-clone)
 
 # Setting up and compiling
 On windows, we include instructions for Visual Studio community
