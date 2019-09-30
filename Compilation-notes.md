@@ -78,14 +78,10 @@ Next, pull the source code for each into their respective folders. You will need
 Note, cloning can be done at the command line using git clone <repository-url> in the directory to be clones into. See [https://www.git-scm.com/docs/git-clone](https://www.git-scm.com/docs/git-clone). For a tutorial on git, including git clone, see [https://www.atlassian.com/git/tutorials/setting-up-a-repository/git-clone](https://www.atlassian.com/git/tutorials/setting-up-a-repository/git-clone)
 
 # Setting up and compiling
-On windows, we include instructions for Visual Studio community
-On other platforms, we use the cmakegui package (although this can be used for windows as well)
-
-## Using visual studio.
-In recent years, the cmake build system has become more and more integrated within the Visual Studio IDE. The instructions below are based on [https://docs.microsoft.com/en-us/cpp/build/cmake-projects-in-visual-studio?view=vs-2019](https://docs.microsoft.com/en-us/cpp/build/cmake-projects-in-visual-studio?view=vs-2019) 
+We use cmake-gui to setup the build.
 
 ## Using cmake-gui
-We use cmake with the toolset file created by vcpkg so that all the dependencies installed using vcpkg are automatically found and built against. The following instructions worked for me.
+We use cmake with the toolset file created by vcpkg so that all the dependencies installed using vcpkg are automatically found and built against. The following instructions worked for me. 
 
 1. Launch the cmake gui
 2. Specify the location of the source and build directories (e.g., see screenshot below)
@@ -95,3 +91,5 @@ We use cmake with the toolset file created by vcpkg so that all the dependencies
 4. Specify the location to the dependencies for the cmake variables listed (only those which you downloaded to your computer using git). See below screenshot. Check you are happy with all other cmake variables that have been specified.
 4. Generate the project, and launch and compile in your IDE.
 
+
+Note[1]::Windows: Cmake gave an error in configurig the build using the x86 build of MPI. Therefore, I have used the x64 triplet in vcpkg and linked against these. To do this, see: https://github.com/microsoft/vcpkg/blob/master/docs/users/integration.md#triplet-selection
