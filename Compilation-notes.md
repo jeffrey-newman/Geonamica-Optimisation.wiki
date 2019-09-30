@@ -81,6 +81,9 @@ Note, cloning can be done at the command line using git clone <repository-url> i
 On windows, we include instructions for Visual Studio community
 On other platforms, we use the cmakegui package (although this can be used for windows as well)
 
+## Using visual studio.
+In recent years, the cmake build system has become more and more integrated within the Visual Studio IDE. The instructions below are based on [https://docs.microsoft.com/en-us/cpp/build/cmake-projects-in-visual-studio?view=vs-2019](https://docs.microsoft.com/en-us/cpp/build/cmake-projects-in-visual-studio?view=vs-2019) 
+
 ## Using cmake-gui
 We use cmake with the toolset file created by vcpkg so that all the dependencies installed using vcpkg are automatically found and built against. The following instructions worked for me.
 
