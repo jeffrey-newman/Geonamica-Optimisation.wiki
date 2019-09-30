@@ -19,7 +19,7 @@ The instructions below have been tested under the following compilers
 * The GNU compiler chain on Linux (newer than v6) (e.g. use your system package manager). You might like to also install Eclipse CDT if you would like an IDE for modifying the code.
 
 # Approach to installing dependencies
-The instructions below use Microsofts vcpkg system to install these dependencies on your local machine. Vcpkg is a convenient, cross-platform software that manages C and C++ libraries on Windows, Linux and MacOS. Therefore, we use the one set of instructions for each platform and save time/effort.
+The instructions below use Microsofts vcpkg system to install these dependencies on your local machine. Vcpkg is a convenient, cross-platform software that manages C and C++ libraries on Windows, Linux and MacOS. Therefore, we use the one set of instructions for each platform and save time/effort (or atleast that is the theory)....
 
 Instructions on setting up vcpkg on your local computer are found [here](https://github.com/microsoft/vcpkg).
 
@@ -32,6 +32,7 @@ Packages you will need to install are:
 * boost-timer
 * boost-chrono
 * boost-date-time
+* boost-asio
 * gdal
 * mpi
 * opencv
@@ -49,16 +50,19 @@ Note[2]::Mac: Because my Mac is running High Sierra and I cannot upgrade to Moja
 
 Note[3]::Mac: vcpkg also required python 3 to be installed. ` brew install python `
 
-Note[4]::Mac: Qt5 (version 5.12.5 included currently in the vcpkg is not compatible with MacOs 10.13 (which I am running). THerefore I installed Qt5 from the Qt supplied installer at [https://www.qt.io/download-open-source](https://www.qt.io/download-open-source)
+Note[4]::Mac: Qt5 (version 5.12.5 included in vcpkg is not compatible with MacOs 10.13 (which I am running). THerefore I installed Qt5 from the Qt supplied installer at [https://www.qt.io/download-open-source](https://www.qt.io/download-open-source)
+
+Note[5]::Windows: Cmake's FindMPI script which runs when using cmake to generate a visual studio has issues with the x86 build which is default. Therefore, you need to get vcpkg to compile 64bit version of the dependencies, i.e., vcpkg install boost-filesystem:x64-windows boost-system:x64-windows boost-program-options:x64-windows boost-mpi:x64-windows boost-serialization:x64-windows boost-timer:x64-windows boost-chrono:x64-windows boost-date-time:x64-windows gdal:x64-windows mpi:x64-windows opencv:x64-windows qt5:x64-windows.
 
 # Installing dependencies not in vcpkg
 Of course, while mainstream dependencies are in vcpkg, dependencies that are more 'obscure', such as Alex Hagen-Zanker's raster library, and my nsgaii-backend are not. The source code for these need to be downloaded onto your computer. The instructions below use Git for this. But first, you need to prepare your directory structure, something along the following lines:
 
 + Developer
-   + AHHZ
+   + Raster
       + AHHZ-raster
       + AHHZ-iterator
       + AHHZ-raster_tools
+      + Raster2Image
    + Optimisation
       + parallel-nsgaii-backend
          + parallel-nsgaii-backend
@@ -74,6 +78,7 @@ Next, pull the source code for each into their respective folders. You will need
 * https://github.com/jeffrey-newman/raster_tools.git
 * https://github.com/jeffrey-newman/parallel-nsgaII-backend.git
 * https://github.com/jeffrey-newman/Geonamica-Optimisation.git
+* https://github.com/jeffrey-newman/Raster2Image.git
 
 Note, cloning can be done at the command line using git clone <repository-url> in the directory to be clones into. See [https://www.git-scm.com/docs/git-clone](https://www.git-scm.com/docs/git-clone). For a tutorial on git, including git clone, see [https://www.atlassian.com/git/tutorials/setting-up-a-repository/git-clone](https://www.atlassian.com/git/tutorials/setting-up-a-repository/git-clone)
 
@@ -83,8 +88,11 @@ We use cmake-gui to setup the build.
 ## Using cmake-gui
 We use cmake with the toolset file created by vcpkg so that all the dependencies installed using vcpkg are automatically found and built against. The following instructions worked for me. 
 
-1. Launch the cmake gui
-2. Specify the location of the source and build directories (e.g., see screenshot below)
+### 1. Run cmake (the command line generator, not executable) initially to set up the cache
+
+`cmake ../my/project -DVCPKG_TARGET_TRIPLET=x64-windows-static -DCMAKE_TOOLCHAIN_FILE=-DCMAKE_TOOLCHAIN_FILE=[vcpkg root]\scripts\buildsystems\vcpkg.cmake` -G <generator>
+
+### 2. Launch cmake-gui. 
 3. Configure. 
 3a Specify the generator (e.g. you might like to use Visual Studio on Windows, XCode on MacOS, and Eclipse CDT4 - Ninja on Linux, but the choice is yours depending on what IDE, if any, you like to use and have installed on your computer).
 3b. Select "Specify toolchain file for cross-compiling, and give the path to your vcpkg.cmake file as per the instructions here:  [https://developerpaul123.github.io/c++/cmake/using-vcpkg-on-windows/](https://developerpaul123.github.io/c++/cmake/using-vcpkg-on-windows/)
@@ -92,4 +100,4 @@ We use cmake with the toolset file created by vcpkg so that all the dependencies
 4. Generate the project, and launch and compile in your IDE.
 
 
-Note[1]::Windows: Cmake gave an error in configurig the build using the x86 build of MPI. Therefore, I have used the x64 triplet in vcpkg and linked against these. To do this, see: https://github.com/microsoft/vcpkg/blob/master/docs/users/integration.md#triplet-selection
+Note[1]::Windows: Cmake gave an error in configurig the build using the x86 build of MPI. Therefore, I have used the x64 triplet in vcpkg and linked against these. To do this, see: https://github.com/microsoft/vcpkg/blob/master/docs/users/integration.md#triplet-selection. I've submitted an issue on github, at [https://github.com/microsoft/vcpkg/issues/8400](https://github.com/microsoft/vcpkg/issues/8400)
