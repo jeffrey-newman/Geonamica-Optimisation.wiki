@@ -54,14 +54,19 @@ Note[4]::Mac: Qt5 (version 5.12.5 included currently in the vcpkg is not compati
 # Installing dependencies not in vcpkg
 Of course, while mainstream dependencies are in vcpkg, dependencies that are more 'obscure', such as Alex Hagen-Zanker's raster library, and my nsgaii-backend are not. The source code for these need to be downloaded onto your computer. The instructions below use Git for this. But first, you need to prepare your directory structure, something along the following lines:
 
-+ Geonamica-Optimisation-Dev
-   + AHHZ-raster
-   + AHHZ-iterator
-   + AHHZ-raster_tools
-   + parallel-nsgaii-backend
-   + geonamica-optimisation
++ Developer
+   + AHHZ
+      + AHHZ-raster
+      + AHHZ-iterator
+      + AHHZ-raster_tools
+   + Optimisation
+      + parallel-nsgaii-backend
+         + parallel-nsgaii-backend
+      + geonamica-optimisation
+         + geonamica-optimisation
+         + build
 
-(i.e. have a top-level folder which contains a folder for each of the dependencies)
+(i.e. have a folder tree which contains a folder for each of the dependencies)
 
 Next, pull the source code for each into their respective folders. You will need a Git client, such as [Atlassian's Sourcetree](https://www.sourcetreeapp.com) or [Cycligent's Git Horizon](https://www.cycligent.com/git-tool). Then, clone the following repositories into the folders you have just created:
 * https://github.com/jeffrey-newman/raster.git
@@ -74,3 +79,16 @@ Note, cloning can be done at the command line using git clone <repository-url> i
 
 # Setting up and compiling
 On windows, we include instructions for Visual Studio community
+On other platforms, we use the cmakegui package (although this can be used for windows as well)
+
+## Using cmake-gui
+We use cmake with the toolset file created by vcpkg so that all the dependencies installed using vcpkg are automatically found and built against. The following instructions worked for me.
+
+1. Launch the cmake gui
+2. Specify the location of the source and build directories (e.g., see screenshot below)
+3. Configure. 
+3a Specify the generator (e.g. you might like to use Visual Studio on Windows, XCode on MacOS, and Eclipse CDT4 - Ninja on Linux, but the choice is yours depending on what IDE, if any, you like to use and have installed on your computer).
+3b. Select "Specify toolchain file for cross-compiling, and give the path to your vcpkg.cmake file as per the instructions here:  [https://developerpaul123.github.io/c++/cmake/using-vcpkg-on-windows/](https://developerpaul123.github.io/c++/cmake/using-vcpkg-on-windows/)
+4. Specify the location to the dependencies for the cmake variables listed (only those which you downloaded to your computer using git). See below screenshot. Check you are happy with all other cmake variables that have been specified.
+4. Generate the project, and launch and compile in your IDE.
+
