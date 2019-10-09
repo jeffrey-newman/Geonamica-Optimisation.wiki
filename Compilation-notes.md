@@ -33,6 +33,7 @@ Packages you will need to install are:
 * boost-chrono
 * boost-date-time
 * boost-asio
+* boost-dll
 * gdal
 * mpi
 * opencv
@@ -40,9 +41,9 @@ Packages you will need to install are:
 
 You can install these by:
 
-`PS> .\vcpkg install boost-filesystem boost-system boost-program-options boost-mpi boost-serialization boost-timer boost-chrono boost-date-time gdal mpi opencv qt5 `
+`PS> .\vcpkg install boost-filesystem boost-system boost-program-options boost-mpi boost-serialization boost-timer boost-chrono boost-date-time boost-asio boost-dll gdal mpi opencv qt5 `
 
-`Linux:~/$ ./vcpkg install boost-filesystem boost-system boost-program-options boost-mpi boost-serialization boost-timer boost-chrono boost-date-time gdal mpi opencv qt5 `
+`Linux:~/$ ./vcpkg install boost-filesystem boost-system boost-program-options boost-mpi boost-serialization boost-timer boost-chrono boost-date-time boost-asio boost-dll gdal mpi opencv qt5 `
 
 Note[1]::Windows:  I had to install the ATL/MFC components for visual studio to get this to work. Instructions are found here: [https://stackoverflow.com/questions/43074045/mfc-development-in-vs2017](https://stackoverflow.com/questions/43074045/mfc-development-in-vs2017)
 
@@ -52,7 +53,7 @@ Note[3]::Mac: vcpkg also required python 3 to be installed. ` brew install pytho
 
 Note[4]::Mac: Qt5 (version 5.12.5 included in vcpkg is not compatible with MacOs 10.13 (which I am running). THerefore I installed Qt5 from the Qt supplied installer at [https://www.qt.io/download-open-source](https://www.qt.io/download-open-source)
 
-Note[5]::Windows: Cmake's FindMPI script which runs when using cmake to generate a visual studio has issues with the x86 build which is default. Therefore, you need to get vcpkg to compile 64bit version of the dependencies, i.e., vcpkg install boost-filesystem:x64-windows boost-system:x64-windows boost-program-options:x64-windows boost-mpi:x64-windows boost-serialization:x64-windows boost-timer:x64-windows boost-chrono:x64-windows boost-date-time:x64-windows gdal:x64-windows mpi:x64-windows opencv:x64-windows qt5:x64-windows.
+Note[5]::Windows: Cmake's FindMPI script which runs when using cmake to generate a visual studio has issues with the x86 build which is default. Therefore, you need to get vcpkg to compile 64bit version of the dependencies, i.e., vcpkg install boost-filesystem:x64-windows boost-system:x64-windows boost-program-options:x64-windows boost-mpi:x64-windows boost-serialization:x64-windows boost-timer:x64-windows boost-chrono:x64-windows boost-date-time:x64-windows boost-asio:x64-windows boost-dll:x64-windows gdal:x64-windows mpi:x64-windows opencv:x64-windows qt5:x64-windows.
 
 # Installing dependencies not in vcpkg
 Of course, while mainstream dependencies are in vcpkg, dependencies that are more 'obscure', such as Alex Hagen-Zanker's raster library, and my nsgaii-backend are not. The source code for these need to be downloaded onto your computer. The instructions below use Git for this. But first, you need to prepare your directory structure, something along the following lines:
