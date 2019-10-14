@@ -10,7 +10,7 @@ Geonamica-Optimisation depends on:
 
 Parallel-NSGAII-backend, itself, depends on having an mpi installed
 
-Also, Pugixml is used for manipulating and navigating through xml, although this is included in the source tree and compiled into the program.
+Also, Pugixml is used for manipulating and navigating through xml, although this is included in the source tree and compiled into the program. We also use Carlos Fonseca's, Manuel Lopez-Ibanev's and Andreia P. Guerreiro's hypervolume code which is also included in the source tree and compiled into the program under their GPL v2 license. 
 
 # Obtaining a C++ compiler.
 The instructions below have been tested under the following compilers
